@@ -1,24 +1,25 @@
-PICKLEBALL TRACKER - INSTALLATION
+DILL PICKLE CLUB TRACKER - UPDATE V2
 
-1. On GitHub create a PUBLIC repository named pickleball-tracker.
-2. In the repository select Add file > Upload files.
-3. Upload ALL FIVE files from this ZIP at the repository root:
-   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
-   (README.txt is optional.)
-4. Commit changes.
-5. Settings > Pages > Build and deployment > Deploy from a branch.
-   Branch: main; folder: / (root); Save.
-6. Wait for the Pages URL to appear. Open that HTTPS URL in iPhone Safari.
-7. Share > Add to Home Screen > Open as Web App > Add.
-8. Launch from the Home Screen while online at least once.
-9. Test in Airplane Mode. Score a test rally, close, reopen, check score.
-10. Export a backup regularly. Match data stays only on that device.
+GitHub repository: EldonRNZ/Pickleball-Tracker-App
+Publishing branch previously selected: EldonRNZ-Pickleball-v1
 
-UPDATES
-Replace index.html and, for reliable offline updates, change CACHE version
-in sw.js (for example from v1 to v2), then commit both. Reconnect the
-phone to internet and reopen the installed app to fetch updates.
+1. Back up your existing match in the installed app (Backup > Export backup).
+2. Extract this ZIP on your PC.
+3. Open your GitHub repository, select the publishing branch.
+4. Replace/upload ALL SIX files in the repository ROOT:
+   index.html, sw.js, manifest.webmanifest, icon-192.png,
+   icon-512.png, dill-pickle-logo.png.
+   If prompted, confirm overwriting the existing filenames.
+5. Commit changes. Wait for GitHub Actions Pages deployment to succeed.
+6. Open the installed iPhone app while online; close and reopen if needed.
+7. Verify the new main menu and logo. Then test Airplane Mode.
 
-NOTE: This is a prototype. Test scoring, player rotation and offline storage
-before relying on it for a live match. GitHub Pages hosts public app code;
-do not upload match backup JSON files to the repository.
+This update keeps the existing match localStorage key, and adds a separate
+saved-player list key. Backups now include both match and player list.
+Do not upload private match backups to the public GitHub repository.
+
+If your GitHub upload interface does not overwrite existing files, open each
+existing file, click Edit, paste replacement contents and commit; use Add file
+for the new logo. Keep the published branch and folder unchanged.
+
+This is a prototype; test scoring, storage and offline behavior before match use.
