@@ -1,25 +1,17 @@
-DILL PICKLE CLUB TRACKER - UPDATE V2
+Dill Pickle Club Tracker - Version 3
 
-GitHub repository: EldonRNZ/Pickleball-Tracker-App
-Publishing branch previously selected: EldonRNZ-Pickleball-v1
+Publish to EldonRNZ/Pickleball-Tracker-App, branch EldonRNZ-Pickleball-v1, repository root.
+1. Export a backup from the installed app before updating.
+2. Extract the ZIP. Upload index.html, sw.js, manifest.webmanifest, icon-192.png,
+   icon-512.png and dill-pickle-logo.png to the branch root, replacing same-name files.
+   If V2 is already deployed, only index.html and sw.js have changed. Commit both together.
+3. Wait for the GitHub Pages deployment to succeed, then open the installed app online.
+   Close and reopen it if needed. The main menu shows Version 3. Do not clear site data.
+4. Check a test rally and reopen in Airplane Mode before relying on it courtside.
 
-1. Back up your existing match in the installed app (Backup > Export backup).
-2. Extract this ZIP on your PC.
-3. Open your GitHub repository, select the publishing branch.
-4. Replace/upload ALL SIX files in the repository ROOT:
-   index.html, sw.js, manifest.webmanifest, icon-192.png,
-   icon-512.png, dill-pickle-logo.png.
-   If prompted, confirm overwriting the existing filenames.
-5. Commit changes. Wait for GitHub Actions Pages deployment to succeed.
-6. Open the installed iPhone app while online; close and reopen if needed.
-7. Verify the new main menu and logo. Then test Airplane Mode.
-
-This update keeps the existing match localStorage key, and adds a separate
-saved-player list key. Backups now include both match and player list.
-Do not upload private match backups to the public GitHub repository.
-
-If your GitHub upload interface does not overwrite existing files, open each
-existing file, click Edit, paste replacement contents and commit; use Add file
-for the new logo. Keep the published branch and folder unchanged.
-
-This is a prototype; test scoring, storage and offline behavior before match use.
+Game Setup: select each team's right-side starter before recording the first rally.
+Add, rename and toggle optional shot types. Up to eight can be enabled.
+Live Tracking: tap the player who last touched the ball, select an outcome, and tap Record Point.
+Missed ball means the opponent missed; only the last toucher is logged. A shot type is optional.
+Swap left/right teammates affects the display only, not the service order or score.
+Backup includes the current match, saved players and shot-type settings.
