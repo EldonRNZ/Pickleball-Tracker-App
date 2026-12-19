@@ -1,8 +1,7 @@
-Dill Pickle Club Tracker v3.4
+Dill Pickle Club Tracker v3.5
 
-Changes: Live Tracking player-name font reduced by 30%; kitchen score columns widened and score numerals enlarged. Scoring logic unchanged.
+Changes since v3.4:
+1. End Game button in Live Shot Tracking with confirmation. Saves a terminated game and its points/statistics without declaring a winner; returns to Main Menu.
+2. Larger responsive gap above Clear Selection / Undo point / Record Point, reduced on shorter iPhones to avoid scrolling.
 
-1. In the installed app, use Backup > Export backup before updating.
-2. Upload index.html, sw.js, manifest.webmanifest and three PNG files from this ZIP to the root of GitHub branch EldonRNZ-Pickleball-v1, replacing the existing files.
-3. Commit changes and wait for GitHub Pages deployment. Reopen the installed app while online; main menu should show Version 3.4. Do not clear site data.
-4. Test live score layout, a rally, saved data, and offline opening.
+Before updating: Export backup. Upload the contents of this ZIP to the root of the GitHub Pages publishing branch EldonRNZ-Pickleball-v1, replacing the files, and commit. Open the installed app online to update the offline cache, then verify Version 3.5, an early termination, statistics and offline use. Do not clear site data.
