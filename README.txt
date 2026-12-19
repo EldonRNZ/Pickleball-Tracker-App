@@ -1,10 +1,8 @@
-Dill Pickle Club Tracker v3.6
+Dill Pickle Club Tracker v3.7
 
-Five changes:
-1. No active game on a fresh install. Create/select a session, enter four distinct real player names, and explicitly Start tracking. Existing stored games remain available.
-2. Team A and Team B right service court dropdowns only show their respective two players; names refresh when edited.
-3. No receiver highlight border; R label remains.
-4. Server green highlight thickness doubled from 3px to 6px.
-5. Vertical dotted white net between the kitchen scores.
+Live Shot Tracking now has two stages:
+1. Tap a player on the court. Outcome, Shot Type and point controls are initially hidden.
+2. Selected player name, outcome and optional shot type appear. Use Back to players to cancel selection without recording; Record Point returns to the court/player selection stage.
+Scores remain visible. Scoring and saved data keys are unchanged.
 
-Installation: Export a backup in the existing app first. Upload all seven files in this ZIP to the root of GitHub Pages branch EldonRNZ-Pickleball-v1, replacing the existing files. Commit, wait for deployment, reopen the installed app online, and verify Version 3.6. Do not clear browser data. Test the score and offline access before courtside use.
+Before installing: Export backup. Replace the files on GitHub Pages branch EldonRNZ-Pickleball-v1 and commit. Open online to refresh the offline cache and confirm Version 3.7. Test on iPhone without scrolling and verify scoring, undo and offline use.
