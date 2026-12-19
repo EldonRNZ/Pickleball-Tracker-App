@@ -52,14 +52,115 @@
 #track.stage-shot .court{max-height:32%;min-height:105px}
 @media(max-height:700px){#track.stage-players .court{max-height:55%}#track.stage-shot .court{max-height:26%;min-height:90px}}
 @media(max-height:560px){#track.stage-shot .court{max-height:22%;min-height:75px}#track.stage-shot .actions{margin-top:6px}#track #shotStageNav{min-height:34px}}
-</style></head><body>
-<section id="home" class="page normal on"><img class="logo" src="dill-pickle-logo.png" alt="Dill Pickle Club logo"><p class="muted" style="text-align:center">Version 3.7</p><div class="menu"><button data-go="setup">Game Setup</button><button data-go="config">Setup</button><button data-go="manage">Manage Players</button><button data-go="statsPage">Player Statistics</button><button data-go="backup">Backup</button></div></section>
+/* v3.8: portrait-only presentation, no sideways scrolling */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.page,.normal,#track{max-width:100%;min-width:0}
+.normal{overflow-wrap:anywhere}
+.names{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.names>div,.teamcol,.field,.field .pick{min-width:0}
+#track.on{width:100%;overflow:hidden}
+#track .court{width:100%;min-width:0}
+#portraitNotice{display:none}
+@media (orientation:landscape) and (max-height:650px){
+ #portraitNotice{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#102034;color:#fff;font-size:clamp(18px,3vw,28px)}
+ #portraitNotice p{font-size:16px;color:#bed1df}
+ body>.page{visibility:hidden}
+}
+
+/* v3.9 responsive visual polish: preserve two-stage input and scoring logic */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:clamp(14px,3.8vw,17px)}
+button,input,select{max-width:100%}
+.normal h1{font-size:clamp(23px,6vw,32px)}
+.normal h2{font-size:clamp(18px,5vw,24px)}
+.normal h3{font-size:clamp(15px,4.2vw,20px)}
+.card{padding:clamp(9px,3vw,14px)}
+.names{gap:clamp(6px,2vw,12px)}
+.field .pick{flex-wrap:wrap}
+.field .pick input{flex:1 1 100%;min-width:0}
+.field .pick select{width:100%;flex:1 1 100%;font-size:clamp(12px,3vw,15px)}
+.sessionCreate{flex-wrap:wrap}
+.sessionCreate select,.sessionCreate label{flex:1 1 170px}
+.sessionCreate button{flex:0 1 auto}
+.statsHead{flex-wrap:wrap}
+.shotRow{grid-template-columns:24px minmax(0,1fr);gap:7px}
+.shotRow button{min-height:40px}
+#track.on{height:100dvh;height:100svh;min-height:0;gap:clamp(2px,.5svh,5px);padding-inline:clamp(5px,1.7vw,9px)}
+#track header{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:3px}
+#track header h1{font-size:clamp(17px,5.2vw,25px);line-height:1.1;white-space:normal}
+#track header button{min-height:clamp(34px,5.5svh,44px);font-size:clamp(10px,2.8vw,13px);padding:4px clamp(5px,2vw,12px)}
+#track .callbar{font-size:clamp(10px,2.8vw,13px);line-height:1.1}
+#track .court{min-height:0;max-height:none;flex:1 1 0;container-type:size}
+#track.stage-players .court,#track.stage-shot .court{max-height:none;min-height:0}
+#track.stage-players .court{flex-grow:1}
+#track.stage-shot .court{flex-grow:1}
+#track .court .player{font-size:clamp(9px,2.35vw,12px);line-height:1.05;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;padding:2px 1px}
+#track .court .kscore strong{font-size:min(70cqh,13.5cqw);line-height:1;letter-spacing:-.055em;white-space:nowrap}
+#track .court .kscore small{font-size:clamp(8px,2.4vw,11px);top:1px}
+#track .swaps button{font-size:clamp(10px,2.7vw,12px);min-height:clamp(30px,4.7svh,40px);padding:3px}
+#track #shotStageNav{min-height:clamp(30px,4.8svh,40px);min-width:0}
+#track #shotStageNav button{font-size:clamp(10px,2.8vw,13px);padding:5px 7px;min-height:30px}
+#track #chosenPlayer{min-width:0;font-size:clamp(12px,3.8vw,19px)}
+#track .status{font-size:clamp(10px,2.7vw,12px);min-height:12px}
+#track .label{font-size:clamp(9px,2.5vw,11px)}
+#track .grid{gap:3px}
+#track .grid button{min-height:clamp(30px,5.2svh,44px);padding:3px 1px;font-size:clamp(10px,2.7vw,14px);line-height:1.05;overflow-wrap:anywhere}
+#track .actions{margin-top:clamp(3px,1.3svh,12px);gap:3px}
+#track .actions button{min-height:clamp(34px,5.7svh,44px);padding:4px 2px;font-size:clamp(10px,2.9vw,14px);overflow-wrap:anywhere}
+#track .actions #record{font-size:clamp(10px,3vw,15px)}
+@media(max-height:620px){#track.on{gap:2px}#track header button{min-height:32px}#track .grid button{min-height:29px}#track .swaps button{min-height:28px}#track .actions button{min-height:33px}#track .actions{margin-top:2px}}
+@media(max-width:350px){#track .grid button{font-size:10px}#track .court .player{font-size:9px}.normal{padding-inline:10px}}
+
+/* v4.0 progressive live tracking */
+#track.on{gap:clamp(4px,.8svh,8px)}
+#track .liveScore{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+#track .liveScore .scoreTile{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1d344b;border-radius:12px;padding:5px 8px;min-width:0}
+#track .liveScore .scoreTile small{font-size:clamp(12px,3.4vw,16px);color:#d5e5ee;font-weight:700}
+#track .liveScore .scoreTile strong{font-size:clamp(34px,10vw,52px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+#track .court .kscore{display:none}
+#track.stage-players .court{flex:1 1 0;max-height:none;min-height:0}
+#track.stage-players .court .player{width:32%;height:44%;font-size:clamp(13px,3.6vw,20px);padding:4px;line-height:1.15}
+#track.stage-players .court .player.al,#track.stage-players .court .player.ar{left:1%}
+#track.stage-players .court .player.bl,#track.stage-players .court .player.br{right:1%}
+#track.stage-players .court .player.server{box-shadow:inset 0 0 0 6px #73f5a7}
+#track .liveScore[hidden],#track .court[hidden],#track .swaps[hidden]{display:none!important}
+#track.stage-shot .court,#track.stage-outcome .court{display:none}
+#track .stepSummary{background:#1d344b;border-radius:12px;text-align:center;padding:clamp(8px,2svh,18px);flex:none}
+#track .stepSummary strong{display:block;font-size:clamp(21px,6vw,30px);overflow-wrap:anywhere}
+#track .stepSummary span{display:block;color:#d1e2ef;font-size:clamp(13px,3.6vw,18px);margin-top:3px}
+#track .stageTitle{font-size:clamp(18px,5vw,24px);font-weight:800;text-align:center;flex:none}
+#track .choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1.4svh,12px);flex:1 1 0;min-height:0;grid-auto-rows:1fr}
+#track .choiceGrid button{font-size:clamp(15px,4.2vw,21px);font-weight:750;min-height:0;padding:5px;overflow-wrap:anywhere;line-height:1.15}
+#track .choiceGrid .winner{background:#087e60}
+#track .skipShot{min-height:clamp(48px,8svh,72px);font-size:clamp(17px,4.8vw,23px);font-weight:800;background:#41637c;flex:none}
+#track .liveFooter{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+#track .liveFooter button{min-height:clamp(44px,7svh,60px);font-size:clamp(13px,3.8vw,18px);font-weight:750;padding:5px}
+#track .liveFooter button:disabled{opacity:.45}
+#track .courtAdjust{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:none}
+#track .courtAdjust button{min-height:42px;font-size:13px}
+#track .adjustToggle{min-height:38px;font-size:13px;flex:none}
+#track .status{white-space:normal;text-align:center;min-height:0}
+#track.stage-shot .liveScore,#track.stage-outcome .liveScore{display:none}
+#track.stage-shot .callbar,#track.stage-outcome .callbar{display:none}
+#track.stage-shot .choiceGrid,#track.stage-outcome .choiceGrid{margin-top:4px}
+#track.stage-shot .choiceGrid button{font-size:clamp(13px,3.8vw,20px)}
+@media(max-height:620px){#track .liveScore .scoreTile strong{font-size:32px}#track .stepSummary{padding:5px}#track .stepSummary strong{font-size:20px}#track .stepSummary span{font-size:12px}#track .stageTitle{font-size:16px}#track .skipShot{min-height:42px}#track .liveFooter button{min-height:40px}#track .adjustToggle{min-height:30px}}
+</style></head><body><div id="portraitNotice" role="status" aria-live="polite"><strong>Rotate your device</strong><p>Dill Pickle Club Tracker is designed for portrait use.</p></div>
+<section id="home" class="page normal on"><img class="logo" src="dill-pickle-logo.png" alt="Dill Pickle Club logo"><p class="muted" style="text-align:center">Version 4.0</p><div class="menu"><button data-go="setup">Game Setup</button><button data-go="config">Setup</button><button data-go="manage">Manage Players</button><button data-go="statsPage">Player Statistics</button><button data-go="backup">Backup</button></div></section>
 <section id="setup" class="page normal"><nav class="page-nav" aria-label="Page navigation"><button class="back" data-go="home">← Main Menu</button></nav><h1>Pickleball Tracker</h1><div class="spacer"></div><div class="card"><h2>Game setup</h2><fieldset class="setupGroup"><legend>Session</legend><label for="activeSession">Active session for new games</label><select id="activeSession"></select><div class="sessionCreate"><label>New session date<input id="sessionDate" type="date"></label><button id="createSession">Create session</button></div><p class="muted" id="gameSession" role="status"></p><label for="savedGame">Resume a saved game</label><div class="sessionCreate"><select id="savedGame"></select><button id="resumeGame">Resume</button></div></fieldset><div class="names"><div><h3>Team A · Left</h3><div class="teamcol" id="teamA"></div></div><div><h3>Team B · Right</h3><div class="teamcol" id="teamB"></div></div></div><label class="setupOption">Team A starts on the left-hand side of the court.<span class="fieldHint">Player in Team A’s right service court</span><select id="rightA"></select></label><label class="setupOption">Team B starts on the right-hand side of the court.<span class="fieldHint">Player in Team B’s right service court</span><select id="rightB"></select></label><label class="setupOption">Who serves first?<select id="opening"></select></label><p class="muted">Opening serve from the right service court. Opening call 0–0–2.</p><button class="primary" id="start">Start / Resume tracking</button> <button id="new">New game</button></div></section>
 <section id="config" class="page normal"><nav class="page-nav" aria-label="Page navigation"><button class="back" data-go="home">← Main Menu</button></nav><h1>Setup</h1><div class="card"><h2>Manage Shot Types</h2><p class="muted">Enable up to eight buttons for Live Tracking. Shot type is optional.</p><div id="shotSettings"></div><div class="addShotRow"><input id="shotName" maxlength="24" placeholder="New shot type" aria-label="New shot type"><button id="addShot">Add shot type</button></div><p id="shotFeedback" role="status" class="muted"></p></div><div class="card"><h2>Manage Outcomes</h2><p class="muted">Enable up to six buttons for Live Tracking. Each outcome sets who wins the rally.</p><div id="outSettings"></div><div class="addShotRow"><input id="outName" maxlength="24" placeholder="New outcome" aria-label="New outcome"><select id="outRule" aria-label="Rally goes to"><option value="toucher">Last-touch team wins</option><option value="opponent">Opponents win</option></select><button id="addOut">Add</button></div><p id="outFeedback" role="status" class="muted"></p></div></section>
 <section id="manage" class="page normal"><nav class="page-nav" aria-label="Page navigation"><button class="back" data-go="home">← Main Menu</button></nav><h1>Manage Players</h1><div class="card"><label>New player name<input id="newName" maxlength="40" placeholder="Enter player name"></label><p><button class="primary" id="addPlayer">Add Player</button></p><h2>Saved players</h2><div id="roster"></div></div></section>
 <section id="statsPage" class="page normal"><nav class="page-nav" aria-label="Page navigation"><button class="back" data-go="home">← Main Menu</button></nav><h1>Player Statistics</h1><div class="card"><div class="statsHead"><h2>Last Game Statistics</h2><button id="clearLast" class="danger">Clear</button></div><p id="lastMeta" class="muted"></p><div id="statsLast"></div></div><div class="card"><div class="statsHead"><h2>Sessions Statistics</h2><button id="clearSession" class="danger">Clear</button></div><label>Session<select id="statsSession"></select></label><div id="statsBySession"></div></div><div class="card"><div class="statsHead"><h2>Lifetime Statistics</h2><button id="clearLifetime" class="danger">Clear</button></div><div id="statsLifetime"></div></div></section>
 <section id="backup" class="page normal"><nav class="page-nav" aria-label="Page navigation"><button class="back" data-go="home">← Main Menu</button></nav><h1>Backup</h1><div class="card"><button class="primary" id="export">Export backup</button><p><label>Import backup<input id="import" type="file" accept="application/json"></label></p><p class="muted">Includes sessions, games, statistics reset settings, saved players, shot types and outcomes. Data is stored on this device, not automatically synchronised with your PC. Export regularly.</p></div></section>
-<section id="track" class="page"><header><h1>Live shot tracking</h1><button data-go="setup">← Game Setup</button><button id="undoTop">↶ Undo</button><button id="endGame" class="danger">End Game</button></header><div class="callbar"><span id="serving"></span> · <span id="call"></span></div><div class="court"><div class="kitchen"></div><div class="kscore ka" aria-label="Team A score"><small>Team A</small><strong id="scoreA">0</strong></div><div class="kscore kb" aria-label="Team B score"><small>Team B</small><strong id="scoreB">0</strong></div><div class="net" aria-hidden="true"></div><button class="player" data-player="0"></button><button class="player" data-player="1"></button><button class="player" data-player="2"></button><button class="player" data-player="3"></button></div><div class="swaps"><button id="swapA" aria-pressed="false">Swap left teammates</button><button id="swapB" aria-pressed="false">Swap right teammates</button></div><div id="shotStageNav" hidden><button id="backToPlayers" type="button">← Back to players</button><strong id="chosenPlayer"></strong></div><div id="lastTouch" class="status" aria-live="polite"></div><div class="label" id="outcomeLabel">OUTCOME</div><div class="grid outcomes" id="outcomes"></div><div class="label" id="shotLabel">SHOT TYPE · OPTIONAL</div><div class="grid shots" id="shots"></div><div class="actions" id="pointActions"><button id="clear">Clear Selection</button><button id="undo">Undo point</button><button class="primary" id="record">RECORD POINT ✓</button></div><div id="status" class="status" role="status" aria-live="polite"></div></section>
+<section id="track" class="page"><header><h1>Live Shot Tracking</h1><button data-go="setup">← Setup</button><button id="undoTop">↶ Undo</button><button id="endGame" class="danger">End Game</button></header>
+<div class="callbar"><span id="serving"></span> · <span id="call"></span></div>
+<div class="liveScore" id="liveScore"><div class="scoreTile"><small>Team A</small><strong id="scoreA">0</strong></div><div class="scoreTile"><small>Team B</small><strong id="scoreB">0</strong></div></div>
+<div class="court"><div class="kitchen"></div><div class="net" aria-hidden="true"></div><button class="player" data-player="0"></button><button class="player" data-player="1"></button><button class="player" data-player="2"></button><button class="player" data-player="3"></button></div>
+<button id="adjustToggle" class="adjustToggle" type="button">⚙ Court Adjustment</button><div id="adjustPanel" class="courtAdjust" hidden><button id="swapA">Swap Team A</button><button id="swapB">Swap Team B</button></div>
+<div id="stepSummary" class="stepSummary" hidden><strong id="chosenPlayer"></strong><span id="stepDetail"></span></div>
+<div id="stageTitle" class="stageTitle" hidden></div><div id="shots" class="choiceGrid" hidden></div><button id="skipShot" class="skipShot" hidden>Skip Shot Type →</button><div id="outcomes" class="choiceGrid" hidden></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="liveFooter"><button id="backStage" type="button">← Back</button><button id="undo" type="button">↶ Undo Last Point</button></div></section>
 <script>
 (()=>{'use strict';const KEY='pickleball-tracker-pwa-v1',ROSTER='pickleball-tracker-saved-players-v1',types=['Serve','Drop','Drive','Dink','Third Shot Drop','Lob','Smash','Block','Other'],outcomes=['Winner','Net error','Out error','Kitchen error','Missed ball','Other error'];const $=id=>document.getElementById(id),team=p=>p<2?0:1,anchor=t=>s.anchors[t],partner=p=>p%2?p-1:p+1;const fresh=(names=['Player 1','Player 2','Player 3','Player 4'],opening=0,anchors=[1,3],swaps=[false,false])=>({names:[...names],opening,anchors:[...anchors],swaps:[...swaps],scores:[0,0],serving:opening,number:2,first:true,firstPlayer:partner(anchors[opening]),shots:[],rallies:[],current:[],over:false});let s,roster=[];try{s=JSON.parse(localStorage.getItem(KEY))||fresh();if(!Array.isArray(s.shots)||!Array.isArray(s.names)||s.names.length!==4||!Number.isInteger(s.firstPlayer))throw Error()}catch{s=fresh()}try{roster=JSON.parse(localStorage.getItem(ROSTER))||[];if(!Array.isArray(roster))roster=[]}catch{roster=[]}const SHOTS='pickleball-tracker-shot-types-v1';
 const anchors=a=>Array.isArray(a)&&[0,1].includes(a[0])&&[2,3].includes(a[1])?a.slice(0,2):[1,3];
@@ -71,8 +172,8 @@ let outTypes=OUTDEF.map(([name,rule])=>({name,rule,on:true}));
 function cleanOuts(a){let seen=new Set(),n=0;return a.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({name:x.name.trim().slice(0,24),rule:x.rule==='toucher'?'toucher':'opponent',on:Boolean(x.on)})).filter(x=>{let k=x.name.toLowerCase();if(seen.has(k))return false;seen.add(k);if(x.on&&++n>6)x.on=false;return true})}
 let cfgV=0;
 function migrateTypes(){if(cfgV>=33)return;let has=n=>shotTypes.some(x=>x.name.toLowerCase()===n.toLowerCase());shotTypes=shotTypes.filter(x=>x.name.toLowerCase()!=='return');for(let [o,n] of [['Volley','Third Shot Drop'],['Overhead','Smash']]){let x=shotTypes.find(y=>y.name.toLowerCase()===o.toLowerCase());if(x){if(has(n))shotTypes.splice(shotTypes.indexOf(x),1);else x.name=n}}cfgV=33}
-let selected=null,shot=null,outcome=null;
-function resetEntry(){selected=null;shot=null;outcome=null}
+let selected=null,shot=null,outcome=null,liveStage=1,adjustOpen=false;
+function resetEntry(){selected=null;shot=null;outcome=null;liveStage=1;adjustOpen=false}
 function wonBy(x){if(x.win)return x.win==='toucher'?team(x.player):1-team(x.player);return x.outcome==='Winner'||(x.mode==='points'&&x.outcome==='Missed ball')?team(x.player):1-team(x.player)}
 function shownSide(p){let a=side(p);return s.swaps[team(p)]?(a==='left'?'right':'left'):a}
 const DB='pickleball-tracker-sessions-v1';
@@ -120,13 +221,39 @@ function side(p){return ((p===anchor(team(p)))===(s.scores[team(p)]%2===0))?'rig
 function addRoster(n){n=n.trim();if(n&&!roster.some(x=>x.toLowerCase()===n.toLowerCase())){roster.push(n);roster.sort((a,b)=>a.localeCompare(b));save()}}
 function playerFields(){for(let t=0;t<2;t++){let root=$(t?'teamB':'teamA');root.replaceChildren();for(let i=t*2;i<t*2+2;i++){let box=document.createElement('div');box.className='field';let label=document.createElement('label');label.textContent=`Player ${i+1}`;let row=document.createElement('div');row.className='pick';let inp=document.createElement('input');inp.value=s.names[i];inp.disabled=!!s.gameId&&!!s.shots.length;inp.maxLength=40;inp.setAttribute('aria-label',`Player ${i+1} name`);inp.addEventListener('focus',()=>{if(/^Player [1-4]$/.test(inp.value))inp.value='';else inp.select()});inp.addEventListener('change',()=>{let name=inp.value.trim()||`Player ${i+1}`;s.names[i]=name;if(!/^Player [1-4]$/.test(name))addRoster(name);save();draw()});let select=document.createElement('select');select.disabled=!!s.gameId&&!!s.shots.length;select.setAttribute('aria-label',`Choose saved name for player ${i+1}`);let first=document.createElement('option');first.textContent='Saved…';first.value='';select.append(first);for(let n of roster){let opt=document.createElement('option');opt.value=n;opt.textContent=n;select.append(opt)}select.addEventListener('change',()=>{if(select.value){s.names[i]=select.value;save();draw()}});row.append(inp,select);box.append(label,row);root.append(box)}}}
 function drawRoster(){let root=$('roster');root.replaceChildren();if(!roster.length){root.textContent='No saved players yet.';return}roster.forEach((n,i)=>{let row=document.createElement('div');row.className='playerRow';let span=document.createElement('span');span.textContent=n;let edit=document.createElement('button');edit.textContent='Rename';edit.onclick=()=>{let next=prompt('Rename player',n);if(next===null)return;next=next.trim();if(!next||roster.some((x,j)=>j!==i&&x.toLowerCase()===next.toLowerCase())){alert('Enter a unique player name.');return}roster[i]=next;s.names=s.names.map(x=>x===n?next:x);roster.sort((a,b)=>a.localeCompare(b));draw()};let del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm(`Remove ${n} from saved players?`)){roster.splice(i,1);draw()}};row.append(span,edit,del);root.append(row)})}
-function fitScores(){const c=document.querySelector('.court');if(!c||!c.offsetHeight)return;for(const id of ['scoreA','scoreB']){const e=$(id);e.style.transform='none';const h=e.getBoundingClientRect().height;if(h)e.style.transform=`scaleY(${Math.max(1,Math.min(3.2,(c.clientHeight*0.74)/h)).toFixed(2)})`}}
+function fitScores(){
+   const c=document.querySelector('.court');if(!c||!c.offsetHeight)return;
+   for(const id of ['scoreA','scoreB']){
+    const e=$(id),box=e.parentElement;
+    e.style.transform='none';
+    const w=e.getBoundingClientRect().width,h=e.getBoundingClientRect().height;
+    const availW=Math.max(1,box.clientWidth-4),availH=Math.max(1,box.clientHeight-20);
+    if(w&&h){const scale=Math.min(1,availW/w,availH/h);e.style.transform=`scale(${scale.toFixed(3)})`}
+   }
+  }
 new ResizeObserver(fitScores).observe(document.querySelector('.court'));
-function draw(){ const stage=selected===null?'players':'shot';$('track').classList.toggle('stage-players',stage==='players');$('track').classList.toggle('stage-shot',stage==='shot');$('shotStageNav').hidden=stage==='players';$('chosenPlayer').textContent=stage==='shot'?s.names[selected]:'';$('pointActions').hidden=stage==='players';$('lastTouch').hidden=stage==='players';$('outcomeLabel').hidden=stage==='players';$('outcomes').hidden=stage==='players';$('shots').hidden=stage==='players';$('shotLabel').hidden=stage==='players';$('scoreA').textContent=s.scores[0];$('scoreB').textContent=s.scores[1];$('serving').textContent=`Team ${s.serving?'B':'A'} serving`;$('call').textContent=call();let sv=server(),rv=receiver();document.querySelectorAll('[data-player]').forEach(b=>{let i=+b.dataset.player;b.textContent=s.names[i]+(i===sv?' ● S':i===rv?' ● R':'');b.className='player '+(team(i)===0?(shownSide(i)==='left'?'al':'ar'):(shownSide(i)==='left'?'bl':'br'))+(i===sv?' server':'')+(i===rv?' receiver':'')+(i===selected?' selected':'')});const visible=shotTypes.filter(x=>x.on).map(x=>x.name);$('shotLabel').hidden=$('shots').hidden=stage==='players'||!visible.length;$('lastTouch').textContent=selected===null?'Last touch: tap a player':`Last touch: ${s.names[selected]}`;$('record').disabled=selected===null||!outcome||s.over;$('swapA').setAttribute('aria-pressed',String(s.swaps[0]));$('swapB').setAttribute('aria-pressed',String(s.swaps[1]));$('shots').replaceChildren(...visible.map(t=>{let b=document.createElement('button');b.textContent=t;b.className=t===shot?'selected':'';b.onclick=()=>{shot=shot===t?null:t;draw()};return b}));$('outcomes').replaceChildren(...outTypes.filter(x=>x.on).map(x=>x.name).map(t=>{let b=document.createElement('button');b.textContent=t;b.className=t===outcome?'selected':'';b.onclick=()=>{outcome=outcome===t?null:t;draw()};return b}));if($('setup').classList.contains('on')){playerFields();setupControls()}if($('manage').classList.contains('on'))drawRoster();if($('config').classList.contains('on')){drawShotSettings();drawOutSettings()}if($('statsPage').classList.contains('on'))drawStats();if($('track').classList.contains('on'))fitScores();save()}
+  function draw(){
+   const t=$('track');t.classList.remove('stage-players','stage-shot','stage-outcome');t.classList.add(liveStage===1?'stage-players':liveStage===2?'stage-shot':'stage-outcome');
+   const first=liveStage===1,second=liveStage===2,third=liveStage===3;
+   $('liveScore').hidden=!first;document.querySelector('#track .court').hidden=!first;
+   $('adjustToggle').hidden=!first;$('adjustPanel').hidden=!first||!adjustOpen;
+   $('stepSummary').hidden=first;$('stageTitle').hidden=first;$('shots').hidden=!second;$('skipShot').hidden=!second;$('outcomes').hidden=!third;
+   $('backStage').disabled=first;$('chosenPlayer').textContent=selected===null?'':s.names[selected];
+   $('stepDetail').textContent=second?`Team A ${s.scores[0]} · Team B ${s.scores[1]}`:`${shot||'Shot unspecified'} · Team A ${s.scores[0]} · Team B ${s.scores[1]}`;
+   $('stageTitle').textContent=second?'Select Shot':'Select Outcome';
+   $('scoreA').textContent=s.scores[0];$('scoreB').textContent=s.scores[1];$('serving').textContent=`Team ${s.serving?'B':'A'} serving`;$('call').textContent=call();
+   let sv=server(),rv=receiver();document.querySelectorAll('[data-player]').forEach(b=>{let i=+b.dataset.player;b.textContent=s.names[i]+(i===sv?' · S':i===rv?' · R':'');b.className='player '+(team(i)===0?(shownSide(i)==='left'?'al':'ar'):(shownSide(i)==='left'?'bl':'br'))+(i===sv?' server':'')+(i===rv?' receiver':'')});
+   $('swapA').setAttribute('aria-pressed',String(s.swaps[0]));$('swapB').setAttribute('aria-pressed',String(s.swaps[1]));
+   $('shots').replaceChildren(...shotTypes.filter(x=>x.on).map(x=>{let b=document.createElement('button');b.textContent=x.name;b.onclick=()=>{shot=x.name;liveStage=3;draw()};return b}));
+   $('outcomes').replaceChildren(...outTypes.filter(x=>x.on).map(x=>{let b=document.createElement('button');b.textContent=x.name;b.className=x.rule==='toucher'?'winner':'';b.onclick=()=>{outcome=x.name;record()};return b}));
+   if($('setup').classList.contains('on')){playerFields();setupControls()}
+   if($('manage').classList.contains('on'))drawRoster();if($('config').classList.contains('on')){drawShotSettings();drawOutSettings()}
+   if($('statsPage').classList.contains('on'))drawStats();save();
+  }
 function show(id){if(id==='track'&&(!s.gameId||s.over||!sessionBy(s.sessionId))){alert('Set up and start a game first.');return}if(id==='track')resetEntry();if(id==='statsPage')statsSelection=null;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));window.scrollTo(0,0);draw()}
 function record(){if(s.over||selected===null||!outcome||!s.sessionId)return;let o=outTypes.find(y=>y.name===outcome);if(!o)return;let x={player:selected,shot,outcome,win:o.rule,mode:'points',seq:++db.seq},w=wonBy(x),point=w===s.serving;s.shots.push(x);s.rallies.push({winner:w,lastTouch:selected,shots:[...s.current,x]});s.current=[];score(w);$('status').textContent=s.over?`Game over: Team ${w?'B':'A'} wins!`:point?`Point · ${s.scores[0]}–${s.scores[1]}`:`No point · ${call()}`;resetEntry();draw()}
 function undo(){if(!s.shots.length){$('status').textContent='Nothing to undo';return}s.shots.pop();replay();resetEntry();$('status').textContent='Last entry undone; score recalculated';draw()}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>{selected=+b.dataset.player;draw()});$('endGame').onclick=()=>{if(!s.gameId||s.over){$('status').textContent='No active game to end.';return}if(!confirm('End this game before completion? Recorded points and statistics will be retained. No winner will be declared.'))return;s.terminated=true;s.over=true;archiveCurrent();s=fresh(s.names,s.opening,s.anchors,s.swaps);resetEntry();$('status').textContent='';show('home')};$('record').onclick=record;$('undo').onclick=$('undoTop').onclick=undo;$('backToPlayers').onclick=()=>{resetEntry();$('status').textContent='';draw()};$('clear').onclick=()=>{resetEntry();$('status').textContent='';draw()};function needSession(){if(sessionBy(db.active))return true;$('gameSession').textContent='Create or select a session before starting a game.';$('activeSession').focus();return false}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>{selected=+b.dataset.player;shot=null;outcome=null;liveStage=2;draw()});$('endGame').onclick=()=>{if(!s.gameId||s.over){$('status').textContent='No active game to end.';return}if(!confirm('End this game before completion? Recorded points and statistics will be retained. No winner will be declared.'))return;s.terminated=true;s.over=true;archiveCurrent();s=fresh(s.names,s.opening,s.anchors,s.swaps);resetEntry();$('status').textContent='';show('home')};$('undo').onclick=$('undoTop').onclick=undo;$('backStage').onclick=()=>{if(liveStage===3){liveStage=2;outcome=null}else if(liveStage===2)resetEntry();draw()};$('skipShot').onclick=()=>{shot=null;liveStage=3;draw()};$('adjustToggle').onclick=()=>{adjustOpen=!adjustOpen;draw()};function needSession(){if(sessionBy(db.active))return true;$('gameSession').textContent='Create or select a session before starting a game.';$('activeSession').focus();return false}
 function validPlayers(){return s.names.length===4&&s.names.every((n,i)=>n&&n.trim()&&!new RegExp('^Player '+(i+1)+'$','i').test(n.trim()))&&new Set(s.names.map(n=>n.trim().toLowerCase())).size===4}
   $('start').onclick=()=>{if(!s.gameId){if(!needSession())return;if(!validPlayers()){alert('Select four different player names for Team A and Team B before starting.');return}s.gameId=uid();s.sessionId=db.active;save()}if(s.over){alert('This game has ended. Select New game to set up another.');return}show('track')};
 $('createSession').onclick=()=>{let d=$('sessionDate').value;if(!d){$('sessionDate').reportValidity();$('gameSession').textContent='Choose a date for the new session.';return}let x=db.sessions.find(x=>x.date===d&&!x.legacy);if(!x){x={id:uid(),date:d};db.sessions.push(x);db.sessions.sort((a,b)=>b.date.localeCompare(a.date))}db.active=x.id;draw()};
